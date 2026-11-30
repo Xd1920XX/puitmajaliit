@@ -842,6 +842,7 @@ button:focus-visible,
 .modal {
   position: relative;
   width: min(440px, 100%);
+  max-height: calc(100dvh - 40px);
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: 0 24px 60px rgba(29, 44, 36, 0.28);
@@ -865,6 +866,7 @@ button:focus-visible,
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .modal-head h2 {
@@ -898,6 +900,9 @@ button:focus-visible,
   color: var(--brand-ink);
   font-size: 14px;
   line-height: 1.5;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .modal-body p {
@@ -916,6 +921,7 @@ button:focus-visible,
   justify-content: flex-end;
   background: var(--brand-cream-light);
   border-top: 1px solid var(--brand-line);
+  flex-shrink: 0;
 }
 
 .modal-foot .btn {

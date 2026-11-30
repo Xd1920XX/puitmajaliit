@@ -600,11 +600,11 @@ export default function Sidebar({
         {onGoToGameSelect && (
           <button
             type="button"
-            className="btn btn-ghost btn-full sidebar-foot-link"
+            className="btn btn-ghost btn-full"
             onClick={onGoToGameSelect}
             title="Lõpeta see mäng ja vali uus"
           >
-            ← Vali mäng
+            ← Vali uus mäng
           </button>
         )}
       </footer>
@@ -671,7 +671,7 @@ export default function Sidebar({
                 className="btn btn-ghost"
                 onClick={onReturnToAcademy}
               >
-                ← Tagasi Academy'sse
+                ← Tagasi akadeemiasse
               </button>
             )}
             {!finalized && (

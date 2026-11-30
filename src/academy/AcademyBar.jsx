@@ -10,9 +10,9 @@ export default function AcademyBar({ user, onReturn }) {
         type="button"
         className="academy-return"
         onClick={onReturn}
-        title="Tagasi Woodhouse Academy'sse"
+        title="Pöördu tagasi akadeemiasse"
       >
-        ← Tagasi Academy'sse
+        ← Pöördu tagasi akadeemiasse
       </button>
     </div>
   )

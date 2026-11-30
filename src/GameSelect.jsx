@@ -14,7 +14,7 @@ export default function GameSelect({ onPick }) {
           <img src="/logo.png" alt="Woodhouse Academy" className="brand-logo intro-logo" />
           <div>
             <h1 id="game-select-title">Vali mäng</h1>
-            <p className="intro-sub">Kaks ülesannet. Vali endale sobiv ja asu ehitama.</p>
+            <p className="intro-sub">Vali endale sobiv ülesanne ja asu ehitama. Tulemused kuvatakse Puitehituse akadeemia lehel.</p>
           </div>
         </header>
 
