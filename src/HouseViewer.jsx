@@ -33,8 +33,14 @@ const TOGGLE_STEPS = FLOOR_STEPS.filter((s) => s.kind === 'toggle')
 const LAYER_TOGGLE_STEPS = TOGGLE_STEPS.filter((s) => LAYERS[s.id]?.url)
 
 const configuredScenes = new WeakSet()
-function configureScene(scene) {
-  if (configuredScenes.has(scene)) return
+const pushBackScenes = new WeakSet()
+// pushBack = true applies three.js polygonOffset to this GLB's materials so
+// its fragments render slightly in front of coplanar inner layers. Kills
+// z-fighting between the exterior shell (fassaad/trepikoda/katus) and the
+// layers underneath (karkass/OSB/kips/soojustus) without touching geometry.
+function configureScene(scene, pushBack) {
+  const seen = pushBack ? pushBackScenes : configuredScenes
+  if (seen.has(scene)) return
   scene.traverse((o) => {
     if (!o.isMesh) return
     const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : []
@@ -44,18 +50,23 @@ function configureScene(scene) {
         const t = m[k]
         if (t) t.anisotropy = 4
       })
+      if (pushBack) {
+        m.polygonOffset = true
+        m.polygonOffsetFactor = -1
+        m.polygonOffsetUnits = -1
+      }
     })
   })
-  configuredScenes.add(scene)
+  seen.add(scene)
 }
 
-function Model({ url, yOffset = 0 }) {
+function Model({ url, yOffset = 0, pushBack = false }) {
   const { scene } = useGLTF(url)
   // Side-effect material tweaks run after render, not during, to keep
   // Model's render path pure.
   useEffect(() => {
-    configureScene(scene)
-  }, [scene])
+    configureScene(scene, pushBack)
+  }, [scene, pushBack])
   const cloned = useMemo(() => scene.clone(true), [scene])
   if (yOffset === 0) return <primitive object={cloned} />
   return (
@@ -94,7 +105,7 @@ function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
   return (
     <group position={[0, index * FLOOR_HEIGHT, 0]}>
       {floor.trepikoda && trepikodaUrl && (
-        <Model url={trepikodaUrl} yOffset={trepikodaOffset} />
+        <Model url={trepikodaUrl} yOffset={trepikodaOffset} pushBack />
       )}
       {VARIANT_STEPS.map((step) => {
         if (collapsed && step.hideWhenCollapsed) return null
@@ -135,10 +146,10 @@ function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
       {/* Fassaad + katus: URLs come from building-level fassaadVariant,
           not LAYERS. Both are exterior → stay visible when collapsed. */}
       {floor.fassaad && wall && (
-        <Model url={wall.url} yOffset={wall.yOffset} />
+        <Model url={wall.url} yOffset={wall.yOffset} pushBack />
       )}
       {floor.katus && katusUrl && (
-        <Model url={katusUrl} />
+        <Model url={katusUrl} pushBack />
       )}
     </group>
   )
