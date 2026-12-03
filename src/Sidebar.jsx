@@ -654,27 +654,39 @@ export default function Sidebar({
         <p>Selle korruse valikud kustutatakse. Teised korrused jäävad.</p>
       </Modal>
 
-      <Modal
-        open={showSubmit}
-        onClose={finalized ? undefined : handleResume}
-        title={
-          finalized
-            ? (timeOut ? 'Aeg otsas — tulemus lukustatud' : 'Tulemus salvestatud')
-            : 'Ehitise eelvaade — kontrolliks'
-        }
-        tone="success"
-        actions={
-          <>
-            {finalized && academyUser && onReturnToAcademy && (
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={onReturnToAcademy}
-              >
-                ← Tagasi akadeemiasse
-              </button>
-            )}
-            {!finalized && (
+      {showSubmit && finalized ? (
+        <FinalHero
+          bgImage={fassaadVariantObj?.backgroundImage}
+          timeOut={timeOut}
+          scoring={scoring}
+          floors={floors}
+          roofId={roofId}
+          elapsedMs={elapsedMs}
+          submitState={submitState}
+          submitError={submitError}
+          academyUser={academyUser}
+          onReturnToAcademy={onReturnToAcademy}
+          onGoToGameSelect={
+            onGoToGameSelect
+              ? () => {
+                  setShowSubmit(false)
+                  onGoToGameSelect()
+                }
+              : null
+          }
+          onReset={() => {
+            setShowSubmit(false)
+            onReset()
+          }}
+        />
+      ) : (
+        <Modal
+          open={showSubmit}
+          onClose={handleResume}
+          title="Ehitise eelvaade — kontrolliks"
+          tone="success"
+          actions={
+            <>
               <button
                 type="button"
                 className="btn btn-ghost"
@@ -683,8 +695,6 @@ export default function Sidebar({
               >
                 Parandamiseks tagasi mängu
               </button>
-            )}
-            {!finalized && (
               <button
                 type="button"
                 className="btn btn-primary is-pulse"
@@ -693,54 +703,27 @@ export default function Sidebar({
               >
                 Lõpeta ja salvesta
               </button>
-            )}
-            {finalized && onGoToGameSelect && (
-              <button
-                type="button"
-                className="btn btn-ghost"
-                onClick={() => {
-                  setShowSubmit(false)
-                  onGoToGameSelect()
-                }}
-              >
-                Vali teine mäng
-              </button>
-            )}
-            {finalized && (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setShowSubmit(false)
-                  onReset()
-                }}
-              >
-                Alusta uut ehitist
-              </button>
-            )}
-          </>
-        }
-      >
-        {showSubmit && submitState === 'ok' && !scoring.zeroed && <Confetti />}
-        {fassaadVariantObj?.backgroundImage && (
-          <div
-            className="submit-bg"
-            style={{ backgroundImage: `url(${fassaadVariantObj.backgroundImage})` }}
-            aria-hidden
+            </>
+          }
+        >
+          {fassaadVariantObj?.backgroundImage && (
+            <div
+              className="submit-bg"
+              style={{ backgroundImage: `url(${fassaadVariantObj.backgroundImage})` }}
+              aria-hidden
+            />
+          )}
+          <p className="modal-lead">
+            Vaata ehitise kokkuvõtet. Saad tulemuse lukustada või tagasi mängu minna muudatuste tegemiseks.
+          </p>
+          <AcademySubmitStatus
+            state={submitState}
+            error={submitError}
+            user={academyUser}
           />
-        )}
-        <p className="modal-lead">
-          {finalized
-            ? 'Sinu tulemus on salvestatud. Vaata kokkuvõtet:'
-            : 'Vaata ehitise kokkuvõtet. Saad tulemuse lukustada või tagasi mängu minna muudatuste tegemiseks.'}
-        </p>
-        <AcademySubmitStatus
-          state={submitState}
-          error={submitError}
-          user={academyUser}
-        />
-        <BuildingSummary floors={floors} roofId={roofId} elapsedMs={elapsedMs} />
-      </Modal>
+          <BuildingSummary floors={floors} roofId={roofId} elapsedMs={elapsedMs} />
+        </Modal>
+      )}
 
       <StepInfoModal
         stepId={infoStepId}
@@ -828,6 +811,64 @@ function AcademySubmitStatus({ state, error, user }) {
         Tulemuse salvestamine ebaõnnestus
         {error ? `: ${error}` : '.'}
       </span>
+    </div>
+  )
+}
+
+function FinalHero({
+  bgImage,
+  timeOut,
+  scoring,
+  floors,
+  roofId,
+  elapsedMs,
+  submitState,
+  submitError,
+  academyUser,
+  onReturnToAcademy,
+  onGoToGameSelect,
+  onReset,
+}) {
+  const celebrate = submitState === 'ok' && !scoring.zeroed
+  return (
+    <div className="final-hero" role="dialog" aria-modal="true" aria-labelledby="final-hero-title">
+      {bgImage && (
+        <div
+          className="final-hero-bg"
+          style={{ backgroundImage: `url(${bgImage})` }}
+          aria-hidden
+        />
+      )}
+      <div className="final-hero-scrim" aria-hidden />
+      {celebrate && <Confetti />}
+      <div className="final-hero-card">
+        <header className="final-hero-head">
+          <h2 id="final-hero-title">
+            {timeOut ? 'Aeg otsas — tulemus lukustatud' : 'Tulemus salvestatud'}
+          </h2>
+        </header>
+        <div className="final-hero-score">
+          <span>Punktid</span>
+          <strong>{scoring.total} / {MAX_TOTAL_SCORE}</strong>
+        </div>
+        <AcademySubmitStatus state={submitState} error={submitError} user={academyUser} />
+        <BuildingSummary floors={floors} roofId={roofId} elapsedMs={elapsedMs} />
+        <footer className="final-hero-actions">
+          {academyUser && onReturnToAcademy && (
+            <button type="button" className="btn btn-ghost" onClick={onReturnToAcademy}>
+              ← Tagasi akadeemiasse
+            </button>
+          )}
+          {onGoToGameSelect && (
+            <button type="button" className="btn btn-ghost" onClick={onGoToGameSelect}>
+              Vali teine mäng
+            </button>
+          )}
+          <button type="button" className="btn btn-primary" onClick={onReset}>
+            Alusta uut ehitist
+          </button>
+        </footer>
+      </div>
     </div>
   )
 }
