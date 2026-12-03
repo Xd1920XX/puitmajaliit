@@ -91,13 +91,17 @@ export function classifyOsb(floorId, variant, karkassVariant) {
 
 export function classifyKips(floorId, variant, karkassVariant) {
   if (!variant) return 'missing'
+  // CLT walls — baseline correct = 2-kiht (panel itself contributes fire
+  // reserve). 3-kiht = over, 1-kiht = under. Applies to any floor where
+  // CLT is chosen, regardless of CORRECT_KIPS target for that floor.
+  if (karkassVariant === 'CLT') {
+    if (variant === '2') return 'correct'
+    if (variant === '3') return 'over'
+    return 'under'
+  }
   const correct = CORRECT_KIPS[floorId]
   if (!correct) return 'na'
   if (variant === correct) return 'correct'
-  // CLT walls: 3-kihiline kips does not count as over-dimensioning — the
-  // panel's extra fire reserve absorbs the over-spec without penalty.
-  // 1-kihiline still reads as under (insufficient fire resistance).
-  if (karkassVariant === 'CLT' && variant === '3') return 'correct'
   const diff = compareIndex(variant, correct, KIPS_ORDER)
   if (diff === null) return 'na'
   return diff < 0 ? 'under' : 'over'
