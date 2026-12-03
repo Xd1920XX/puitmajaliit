@@ -485,6 +485,47 @@
   max-width: 400px;
 }
 
+.viewer-error-details {
+  max-width: min(700px, 90%);
+  text-align: left;
+  font-size: 12px;
+  color: var(--brand-muted);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--brand-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 6px;
+}
+
+.viewer-error-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+
+.viewer-error-msg {
+  margin: 8px 0 !important;
+  color: var(--brand-ink) !important;
+}
+
+.viewer-error-stack {
+  max-height: 160px;
+  overflow: auto;
+  background: var(--white);
+  border: 1px solid var(--brand-line);
+  border-radius: 6px;
+  padding: 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.viewer-error-hint {
+  font-style: italic;
+  margin-top: 8px !important;
+}
+
 /* Confetti */
 .confetti {
   position: absolute;
@@ -1573,35 +1614,32 @@ button:focus-visible,
   position: fixed;
   inset: 0;
   z-index: 30;
-  display: grid;
-  place-items: center;
+  display: flex;
+  gap: 24px;
   padding: 24px;
+  background: rgba(29, 44, 36, 0.72);
+  backdrop-filter: blur(6px);
   animation: modal-fade 0.24s ease-out;
+  align-items: stretch;
 }
 
-.final-hero-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
+.final-hero-image {
+  flex: 1 1 60%;
+  min-width: 0;
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   background-color: var(--brand-cream-light);
-}
-
-.final-hero-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(29, 44, 36, 0.35) 0%,
-    rgba(29, 44, 36, 0.55) 60%,
-    rgba(29, 44, 36, 0.75) 100%
-  );
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  animation: modal-pop 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 .final-hero-card {
   position: relative;
-  width: min(520px, 100%);
-  max-height: calc(100dvh - 48px);
+  flex: 0 0 420px;
+  max-width: 100%;
+  max-height: 100%;
   overflow-y: auto;
   background: var(--white);
   border-radius: var(--radius);
@@ -1612,6 +1650,23 @@ button:focus-visible,
   gap: 14px;
   animation: modal-pop 0.26s cubic-bezier(0.2, 0.9, 0.3, 1.2);
   border-top: 4px solid var(--brand-green);
+}
+
+@media (max-width: 860px) {
+  .final-hero {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .final-hero-image {
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+  }
+  .final-hero-card {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: none;
+  }
 }
 
 .final-hero-head h2 {

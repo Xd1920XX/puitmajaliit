@@ -832,15 +832,14 @@ function FinalHero({
   const celebrate = submitState === 'ok' && !scoring.zeroed
   return (
     <div className="final-hero" role="dialog" aria-modal="true" aria-labelledby="final-hero-title">
+      {celebrate && <Confetti />}
       {bgImage && (
         <div
-          className="final-hero-bg"
+          className="final-hero-image"
           style={{ backgroundImage: `url(${bgImage})` }}
           aria-hidden
         />
       )}
-      <div className="final-hero-scrim" aria-hidden />
-      {celebrate && <Confetti />}
       <div className="final-hero-card">
         <header className="final-hero-head">
           <h2 id="final-hero-title">

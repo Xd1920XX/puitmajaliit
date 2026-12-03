@@ -341,6 +341,23 @@ export default function HouseViewer({ floors, selectedFloorId = 1, fassaadVarian
           outputColorSpace: THREE.SRGBColorSpace,
         }}
         camera={{ position: initialCamPos, fov: 40, near: 0.1, far: 500 }}
+        onCreated={({ gl, invalidate }) => {
+          const canvas = gl.domElement
+          const onLost = (e) => {
+            // Prevent default so browser attempts auto-restore; avoids
+            // ErrorBoundary trip when GPU driver recycles the context.
+            e.preventDefault()
+            // eslint-disable-next-line no-console
+            console.warn('WebGL context lost — attempting auto-restore')
+          }
+          const onRestored = () => {
+            // eslint-disable-next-line no-console
+            console.info('WebGL context restored')
+            invalidate()
+          }
+          canvas.addEventListener('webglcontextlost', onLost, false)
+          canvas.addEventListener('webglcontextrestored', onRestored, false)
+        }}
       >
         {/* Canvas background is transparent — the warm radial gradient
             lives in CSS so the plain WebGL clear doesn't cover it. */}

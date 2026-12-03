@@ -128,14 +128,13 @@ export function fassaadVariantById(id) {
 }
 
 // Resolve the correct wall GLB + yOffset for a given floor index (0-based).
-// Variant C has 1K/2K+ split; the 2K+ GLB geometry sits one floor-height
-// above its local origin (same quirk as Trepikoda_2K), so apply
-// -FLOOR_HEIGHT offset on floors 2..10.
+// Variant C has 1K/2K+ split; both GLBs now share the same origin as A/B
+// (3ds max source confirmed — all three variants at identical position).
 export function fassaadWall(variant, floorIndex) {
   if (!variant) return null
   if (variant.wall) return { url: variant.wall, yOffset: 0 }
   if (floorIndex === 0) return { url: variant.wall1K, yOffset: 0 }
-  return { url: variant.wall2K, yOffset: -FLOOR_HEIGHT }
+  return { url: variant.wall2K, yOffset: 0 }
 }
 
 // Trepikoda — per-floor stairwell segments. URL resolves from the chosen
