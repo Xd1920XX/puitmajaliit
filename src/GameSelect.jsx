@@ -16,6 +16,11 @@ export default function GameSelect({ onPick }) {
             <h1 id="game-select-title">Vali mäng</h1>
             <p className="intro-sub">Vali endale sobiv ülesanne ja asu ehitama. Tulemused kuvatakse Puitehituse akadeemia lehel.</p>
           </div>
+          <img
+            src="/kaksiklogo.png"
+            alt="Kaasrahastanud Euroopa Liit — Eesti tuleviku heaks"
+            className="brand-cofund"
+          />
         </header>
 
         <section className="intro-body">

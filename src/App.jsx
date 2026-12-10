@@ -410,7 +410,7 @@ export default function App() {
           game={game}
           onStart={startBuilding}
           onBack={introBack}
-          backLabel={hasAcademyReturn ? 'Pöördu tagasi Academy\'sse' : 'Pöördu tagasi'}
+          backLabel="Pöördu tagasi"
         />
       )}
       {restorePrompt && (

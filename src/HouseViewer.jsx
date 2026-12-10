@@ -94,7 +94,7 @@ function stepCoveredFromAbove(step, floorAbove) {
   return false
 }
 
-function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
+function Floor({ index, floor, floorAbove, collapsed, isSelected, fassaadVariant }) {
   const isGround = index === 0
   const wall = fassaadWall(fassaadVariant, index)
   const trepikodaUrl = fassaadVariant
@@ -102,6 +102,10 @@ function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
     : null
   const trepikodaOffset = isGround ? TREPIKODA_OFFSETS.ground : TREPIKODA_OFFSETS.upper
   const katusUrl = fassaadVariant?.katus ?? null
+  // The selected floor is the one the user is editing — always render its
+  // interior layers (karkass/OSB/soojustus/kips) even if the floor above
+  // is complete, so back-editing shows the structure.
+  const coveredAbove = (step) => !isSelected && stepCoveredFromAbove(step, floorAbove)
   return (
     <group position={[0, index * FLOOR_HEIGHT, 0]}>
       {floor.trepikoda && trepikodaUrl && (
@@ -109,7 +113,7 @@ function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
       )}
       {VARIANT_STEPS.map((step) => {
         if (collapsed && step.hideWhenCollapsed) return null
-        if (stepCoveredFromAbove(step, floorAbove)) return null
+        if (coveredAbove(step)) return null
         const entry = variantEntry(step, floor)
         return entry ? (
           <Model key={step.id} url={entry.url} yOffset={entry.yOffset ?? 0} />
@@ -135,7 +139,7 @@ function Floor({ index, floor, floorAbove, collapsed, fassaadVariant }) {
         // still truthy from an earlier karkass choice.
         if (!stepApplies(step, floor)) return null
         if (collapsed && step.hideWhenCollapsed) return null
-        if (stepCoveredFromAbove(step, floorAbove)) return null
+        if (coveredAbove(step)) return null
         // Visual coverage — if any layer in `hiddenBy` is also on, this
         // layer sits behind it and would never be seen. Skip the GLB to
         // avoid rendering invisible geometry.
@@ -169,7 +173,8 @@ function House({ floors, selectedFloorId, fassaadVariant }) {
         // out of the scene, cutting GPU + draw-call load. Facade / roof /
         // balcony (not marked hideWhenCollapsed) remain visible so the
         // building keeps its outer shell.
-        const collapsed = f.id !== selectedFloorId && isFloorComplete(f)
+        const isSelected = f.id === selectedFloorId
+        const collapsed = !isSelected && isFloorComplete(f)
         const floorAbove = floors[i + 1] ?? null
         return (
           <Floor
@@ -178,6 +183,7 @@ function House({ floors, selectedFloorId, fassaadVariant }) {
             floor={f}
             floorAbove={floorAbove}
             collapsed={collapsed}
+            isSelected={isSelected}
             fassaadVariant={fassaadVariant}
           />
         )

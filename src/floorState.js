@@ -25,7 +25,13 @@ export function isStepSatisfied(floor, step) {
 
 // Linear gate — a required prior step blocks subsequent steps.
 // Optional steps never block; non-applicable steps count as satisfied.
+// Exception: a step that already has data stays editable even if a prior
+// required step is later undone — otherwise un-ticking (e.g.) isolatsioon
+// freezes the whole floor's subsequent choices, leaving the user unable to
+// change or clear them.
 export function isStepEnabled(floor, index) {
+  const self = FLOOR_STEPS[index]
+  if (self && isStepDone(floor, self)) return true
   for (let i = 0; i < index; i++) {
     const prior = FLOOR_STEPS[i]
     if (prior.optional) continue

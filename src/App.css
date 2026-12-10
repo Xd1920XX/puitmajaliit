@@ -1109,6 +1109,14 @@ button:focus-visible,
   flex-shrink: 0;
 }
 
+.brand-cofund {
+  margin-left: auto;
+  max-width: 200px;
+  max-height: 62px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
 .intro-head h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -1976,6 +1984,11 @@ button:focus-visible,
   }
   .intro-logo {
     max-height: 42px;
+  }
+  .brand-cofund {
+    margin-left: 0;
+    max-width: 160px;
+    max-height: 48px;
   }
   .intro-body {
     padding: 16px 18px;

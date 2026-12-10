@@ -102,6 +102,11 @@ export default function Intro({ onStart, game = null, onBack = null, backLabel =
             <h1 id="intro-title">{game?.title ?? 'Puitmaja ehitamise simulaator'}</h1>
             <p className="intro-sub">{game?.short ?? 'Ehita puitmaja alt üles — kuni 10 korrust.'}</p>
           </div>
+          <img
+            src="/kaksiklogo.png"
+            alt="Kaasrahastanud Euroopa Liit — Eesti tuleviku heaks"
+            className="brand-cofund"
+          />
         </header>
 
         <section className="intro-body">
