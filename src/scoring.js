@@ -4,7 +4,8 @@
 // Põhimõtted:
 //   - Igal korrusel kolm kategooriat: karkass, OSB (jäikus), kips.
 //   - Iga valik klassifitseeritakse: 'correct' | 'over' | 'under' | 'na' | 'missing'.
-//   - Punktid: karkass correct=10, over=5; OSB correct=5, over=0; kips 0 p.
+//   - Punktid: karkass correct=10, over=5; OSB correct=5, over=0;
+//     kips correct=0, over=-5 (üledimensioneeritud, nt CLT + 3 kipsikihti).
 //     under = 0 p ja korrutab terve mängu kogupunktid 0-ga läbi.
 //     (OSB over=0 hoiab kogu skoori 5-kordse vahemikus — excel kooskõla.)
 //   - CLT valik 1.–4. korrusel annab OSB auto-punktid (5 p), eraldi OSB ei valita.
@@ -15,7 +16,7 @@
 
 export const KARKASS_POINTS = { correct: 10, over: 5, under: 0 }
 export const OSB_POINTS     = { correct: 5,  over: 0, under: 0 }
-export const KIPS_POINTS    = { correct: 0,  over: 0, under: 0 }
+export const KIPS_POINTS    = { correct: 0,  over: -5, under: 0 }
 export const CLT_OSB_AUTO_POINTS = 5
 
 export const MAX_FLOOR_SCORE = KARKASS_POINTS.correct + OSB_POINTS.correct
