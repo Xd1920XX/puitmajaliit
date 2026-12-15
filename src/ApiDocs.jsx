@@ -1,7 +1,10 @@
 import './apiDocs.css'
 
 const BASE_URL = 'https://europe-west1-puitmajaliit-game.cloudfunctions.net/api'
-const SPA_BASE = 'https://puitmajaliit.netlify.app/api'
+const SPA_BASES = [
+  'https://mudel.woodhouse.ee/api',
+  'https://puitmajaliit.netlify.app/api',
+]
 
 function Code({ children, lang }) {
   return (
@@ -68,7 +71,10 @@ export default function ApiDocs() {
             <p><strong>Produktsioon (otse Cloud Functions):</strong></p>
             <Code>{BASE_URL}</Code>
             <p><strong>Produktsioon (Netlify same-origin proxy — SPA kasutab):</strong></p>
-            <Code>{SPA_BASE}</Code>
+            {SPA_BASES.map((u) => (
+              <Code key={u}>{u}</Code>
+            ))}
+            <p>SPA on deploy'tud mõlemale domeenile; Academy võib kasutada kumba iganes.</p>
             <p><strong>Emulaator (dev):</strong></p>
             <Code>http://localhost:5001/puitmajaliit-game/europe-west1/api</Code>
           </section>
@@ -116,7 +122,7 @@ export default function ApiDocs() {
             <h2>Launch flow</h2>
             <ol>
               <li>Academy signib JWT kui kasutaja klõpsab "Asu projekteerima".</li>
-              <li>Suuna brauser: <code>https://puitmajaliit.netlify.app/?launch_token=&lt;jwt&gt;</code>.</li>
+              <li>Suuna brauser: <code>https://mudel.woodhouse.ee/?launch_token=&lt;jwt&gt;</code> või <code>https://puitmajaliit.netlify.app/?launch_token=&lt;jwt&gt;</code>.</li>
               <li>Game SPA parsib tokeni, salvestab <code>sessionStorage</code>-isse, strip'ib URL'ist.</li>
               <li>SPA lisab <code>Authorization: Bearer &lt;jwt&gt;</code> iga <code>/api/game/*</code> päringu juurde.</li>
               <li>Server verifitseerib (<code>iss</code>, <code>aud</code>, <code>exp</code>, signature) iga päringu peal.</li>

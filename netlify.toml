@@ -2,6 +2,10 @@
 # Backend (Firestore + Cloud Functions) elab Firebase'is projektis
 # puitmajaliit-game. See toml ehitab Vite SPA + proxyb /api/** Firebase
 # Functionsile, nii et SPA räägib same-origin'ina.
+#
+# Domeenid: SPA teenindatakse nii puitmajaliit.netlify.app kui mudel.woodhouse.ee
+# alt. Mõlemad on sama Netlify site'i aliased — lisa Netlify UI → Domain
+# management → Add custom domain, seejärel DNS CNAME mudel → apex netlify alias.
 
 [build]
   base = ""
