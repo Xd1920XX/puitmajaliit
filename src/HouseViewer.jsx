@@ -114,7 +114,22 @@ function Floor({ index, floor, floorAbove, collapsed, isSelected, fassaadVariant
       {VARIANT_STEPS.map((step) => {
         if (collapsed && step.hideWhenCollapsed) return null
         if (coveredAbove(step)) return null
-        const entry = variantEntry(step, floor)
+        const selectedId = floor[step.id]
+        if (!selectedId) return null
+        // `stacked`: render every variant up to (and including) the selected
+        // one so each layer physically adds to the previous (kips kihid).
+        if (step.stacked) {
+          const idx = step.variants.findIndex((v) => v.id === selectedId)
+          if (idx < 0) return null
+          return (
+            <group key={step.id}>
+              {step.variants.slice(0, idx + 1).map((v) => (
+                <Model key={v.id} url={v.url} yOffset={v.yOffset ?? 0} />
+              ))}
+            </group>
+          )
+        }
+        const entry = step.variants.find((v) => v.id === selectedId)
         return entry ? (
           <Model key={step.id} url={entry.url} yOffset={entry.yOffset ?? 0} />
         ) : null

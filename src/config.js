@@ -187,7 +187,7 @@ export const FLOOR_STEPS = [
   { id: 'karkass',             label: 'Konstruktsioon',        kind: 'variant', variants: KARKASS_VARIANTS, hideWhenAboveComplete: true,           hint: 'Vali kandev konstruktsioon' },
   { id: 'jaikus',              label: 'Puitkarkassil jäikusseinad', kind: 'variant', variants: JAIKUS_VARIANTS,  skipWhenVariant: { karkass: ['CLT'] }, hint: 'OSB jäikusseinad puitkarkassile' },
   { id: 'soojustus',           label: 'Isolatsioon',           kind: 'toggle',                                                                     hint: 'Soojus- ja akustiline isolatsioon' },
-  { id: 'kips',                label: 'Kipsplaadid',           kind: 'variant', variants: KIPS_VARIANTS,                                           hint: 'Vali kipsi kihtide arv' },
+  { id: 'kips',                label: 'Kipsplaadid',           kind: 'variant', variants: KIPS_VARIANTS, stacked: true,                            hint: 'Vali kipsi kihtide arv' },
   { id: 'fassaad',             label: 'Fassaad',               kind: 'toggle',                                                                     hint: 'Välifassaad' },
   { id: 'trepikoda',           label: 'Trepikoda',             kind: 'toggle',                                                                     hint: 'Lisa trepikoda' },
   { id: 'rodu',                label: 'Rõdu',                  kind: 'toggle',  optional: true,                                                    hint: 'Lisa rõdu' },
