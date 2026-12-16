@@ -27,7 +27,7 @@ const token = jwt.sign(
     name,
     return_url,
     iat: now,
-    exp: now + 15 * 60,
+    exp: now + 60 * 60,
   },
   secret,
   {

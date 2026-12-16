@@ -46,6 +46,7 @@ function verifyLaunchToken(token, secret) {
       algorithms: ['HS256'],
       issuer: EXPECTED_ISS,
       audience: EXPECTED_AUD,
+      clockTolerance: 86400,
     })
   } catch {
     return null
