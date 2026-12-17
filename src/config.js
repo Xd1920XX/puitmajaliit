@@ -59,18 +59,18 @@ export const GROUND_RODU_URL = '/GLB/Rodu_Maapinnal.glb'
 // Karkass variants. Each floor picks one. `yOffset` adjusts the model's
 // vertical placement relative to its floor group (defaults to 0).
 export const KARKASS_VARIANTS = [
-  { id: '600', label: 'Puitkarkass 600 mm', url: '/GLB/Karkass_600.glb' },
-  { id: '400', label: 'Puitkarkass 400 mm', url: '/GLB/Karkass_400.glb' },
-  { id: '300', label: 'Puitkarkass 300 mm', url: '/GLB/Karkass_300.glb' },
+  { id: '600', label: 'Puitkarkass 600 mm', url: '/GLB/Karkass_600_v5.glb' },
+  { id: '400', label: 'Puitkarkass 400 mm', url: '/GLB/Karkass_400_v5.glb' },
+  { id: '300', label: 'Puitkarkass 300 mm', url: '/GLB/Karkass_300_v5.glb' },
   { id: 'CLT', label: 'CLT paneel',         url: '/GLB/Karkass_CLT.glb' },
 ]
 
 // Jäikusseinad OSB — naelutussamm variants. Only available for timber
 // frames (300/400/600). CLT panels don't need separate stiffening.
 export const JAIKUS_VARIANTS = [
-  { id: '50',  label: 'Naelutussamm 50 mm',  url: '/GLB/Jaikusseinad_OSB.glb' },
-  { id: '70',  label: 'Naelutussamm 70 mm',  url: '/GLB/Jaikusseinad_OSB.glb' },
-  { id: '100', label: 'Naelutussamm 100 mm', url: '/GLB/Jaikusseinad_OSB.glb' },
+  { id: '50',  label: 'Naelutussamm 50 mm',  url: '/GLB/Jaikusseinad_OSB_v3.glb' },
+  { id: '70',  label: 'Naelutussamm 70 mm',  url: '/GLB/Jaikusseinad_OSB_v3.glb' },
+  { id: '100', label: 'Naelutussamm 100 mm', url: '/GLB/Jaikusseinad_OSB_v3.glb' },
 ]
 
 // Kips — layer-count variants. Each has its own GLB (visible layer stack).

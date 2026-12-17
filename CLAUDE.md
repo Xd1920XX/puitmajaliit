@@ -96,11 +96,11 @@ public/GLB/
   Parkla.glb                           # baseline — maa-alune parkla
   Maapind_Parkla.glb                   # baseline — maapinna parkla
   Rodu_Maapinnal.glb                   # baseline — maapinna rõdu
-  Karkass_300.glb                      # karkassi variandid (v3: koos vaheseintega)
-  Karkass_400.glb
-  Karkass_600.glb
+  Karkass_300_v5.glb                   # karkassi variandid (v5: koos vaheseintega)
+  Karkass_400_v5.glb
+  Karkass_600_v5.glb
   Karkass_CLT.glb
-  Jaikusseinad_OSB.glb
+  Jaikusseinad_OSB_v3.glb
   Soojustusvill.glb                    # siseseinade mineraalvill (puitkarkass)
   Soojustusvill_Vannituba.glb          # vannitoa mineraalvill
   Fassaadi_isolatsioon.glb             # välisfassaadi isolatsioon — lisatakse koos soojustusega
